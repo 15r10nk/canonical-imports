@@ -2,6 +2,9 @@
 build-backend = "hatchling.build"
 requires = ["hatchling"]
 
+[tool.hatch.build.targets.wheel]
+packages = ["src/canonical_imports"]
+
 [project]
 authors = [
   {name = "Frank Hoffmann", email = "15r10nk@polarbit.de"}
@@ -44,8 +47,12 @@ Issues = "https://github.com/15r10nk/canonical-imports/issues"
 Source = "https://github.com/15r10nk/canonical-imports"
 
 [dependency-groups]
+cog = [
+  "cogapp>=3.4.1",
+]
 dev = [
     "inline-snapshot[black]>=0.31.1",
+    "pytest>=8.3.5",
 ]
 
 [tool.black]
